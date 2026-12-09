@@ -4,6 +4,15 @@ Toàn bộ các thay đổi quan trọng của dự án **YouTube Desktop Downlo
 
 ---
 
+## [3.3.1] - 2026-12-09
+
+### Đã thay đổi (Changed)
+- **Đặt mặc định độ phân giải về `Tối ưu (1080p)`**:
+  - Đổi tên và giá trị mặc định của danh sách chọn độ phân giải video từ `Tốt nhất (Auto)` (`"best"`) sang **`Tối ưu (1080p)`** (`"1080"`), đồng thời tách riêng lựa chọn **`Cao nhất (Gốc)`** (`"best"`) ngay bên dưới để người dùng chủ động chọn khi muốn tải nguồn 4K/8K.
+  - Cập nhật đồng bộ ở `Job.quality`, `Settings.last_quality`, thanh cấu hình trang Tải xuống, hộp thoại nhập nhiều dòng và nhãn hiển thị thẻ tác vụ (`Cao nhất (Gốc)`).
+- **Tùy chọn đặt lại độ phân giải khi khởi động**:
+  - Thêm mục **Độ phân giải mặc định khi khởi động** (*Luôn trở về Tối ưu (1080p) khi mở ứng dụng*) trong **Cài đặt → Tải xuống & Lưu trữ** (mặc định **BẬT**). Khi bật, mỗi lần mở lại ứng dụng sẽ tự đưa độ phân giải về `Tối ưu (1080p)` (trong cùng phiên vẫn giữ lựa chọn hiện tại); tắt để ghi nhớ mức độ phân giải của lần dùng trước.
+
 ## [3.3.0] - 2026-11-17
 
 ### Đã thêm & Cải tiến (Added & Changed)

@@ -1289,14 +1289,14 @@ class UIRedesignTests(unittest.TestCase):
 
         # 1. Version consistency across package, manifest, and PE resource
         self.assertEqual(ytd_app.__version__, APP_VERSION)
-        self.assertEqual(APP_VERSION, "3.3.0")
+        self.assertEqual(APP_VERSION, "3.3.1")
 
         root = Path(__file__).resolve().parent.parent
         version_info_path = root / "version_info.txt"
         if version_info_path.is_file():
             txt = version_info_path.read_text(encoding="utf-8")
-            self.assertIn("(3, 3, 0, 0)", txt)
-            self.assertIn("'3.3.0.0'", txt)
+            self.assertIn("(3, 3, 1, 0)", txt)
+            self.assertIn("'3.3.1.0'", txt)
 
         manifest_path = root / "dist" / "version.json"
         if manifest_path.is_file():
@@ -1382,8 +1382,8 @@ class UIRedesignTests(unittest.TestCase):
             self.assertEqual(sp.status_label.text(), "Hoàn tất!")
             # Check version displayed in sub_label
             labels = sp.findChildren(QLabel)
-            sub_texts = [lbl.text() for lbl in labels if "v3.3.0" in lbl.text()]
-            self.assertTrue(len(sub_texts) > 0, f"Expected v3.3.0 in splash labels, found: {[l.text() for l in labels]}")
+            sub_texts = [lbl.text() for lbl in labels if "v3.3.1" in lbl.text()]
+            self.assertTrue(len(sub_texts) > 0, f"Expected v3.3.1 in splash labels, found: {[l.text() for l in labels]}")
         finally:
             sp.close()
 
