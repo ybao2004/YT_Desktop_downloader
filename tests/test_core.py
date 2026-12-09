@@ -1572,9 +1572,8 @@ class UIRedesignTests(unittest.TestCase):
                     try:
                         self.assertEqual(win.quality_combo.currentData(), "1080")
                         self.assertEqual(win.quality_combo.currentText(), "Tối ưu (1080p)")
-                        self.assertEqual(win.batch_quality_combo.currentData(), "1080")
-                        self.assertEqual(win.batch_quality_combo.itemText(1), "Cao nhất (Gốc)")
-                        self.assertEqual(win.batch_quality_combo.itemData(1), "best")
+                        self.assertEqual(win.quality_combo.itemText(1), "Cao nhất (Gốc)")
+                        self.assertEqual(win.quality_combo.itemData(1), "best")
                         self.assertTrue(win.reset_quality_check.isChecked())
 
                         win.reset_quality_check.setChecked(False)
