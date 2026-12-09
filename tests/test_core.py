@@ -1538,6 +1538,65 @@ class UIRedesignTests(unittest.TestCase):
                         win.close()
                         theme_manager().apply_ui_scale(1400, 820)
 
+    def test_default_1080_quality_and_startup_reset_setting(self):
+        from unittest.mock import patch
+        from ytd_app.models import Job, Settings
+
+        default_job = Job(url="https://youtu.be/def1080test")
+        default_settings = Settings()
+        self.assertEqual(default_job.quality, "1080")
+        self.assertEqual(default_settings.last_quality, "1080")
+        self.assertTrue(default_settings.reset_quality_on_startup)
+
+        if not self.has_qt:
+            self.skipTest("PyQt6 not available")
+
+        from PyQt6.QtWidgets import QApplication
+        from ytd_app.ui import MainWindow
+        from ytd_app.ui.widgets.job_row import JobRow
+
+        qapp = QApplication.instance() or QApplication([])
+        row_best = JobRow(Job(url="https://youtu.be/besttest01", quality="best"))
+        self.assertIn("Cao nhất (Gốc)", row_best.spec_badge.text())
+
+        with tempfile.TemporaryDirectory() as tmp:
+            store = Storage(Path(tmp))
+            saved = Settings(last_quality="2160", reset_quality_on_startup=True)
+            store.save_settings(saved)
+            with patch("ytd_app.ui.Storage", return_value=store):
+                with patch(
+                    "ytd_app.ui.main_window.MainWindow.check_environment",
+                    return_value={"ffmpeg": "ok", "ffprobe": "ok", "deno": "ok", "ejs": True, "yt_dlp_version": "2026.10"},
+                ):
+                    win = MainWindow()
+                    try:
+                        self.assertEqual(win.quality_combo.currentData(), "1080")
+                        self.assertEqual(win.quality_combo.currentText(), "Tối ưu (1080p)")
+                        self.assertEqual(win.batch_quality_combo.currentData(), "1080")
+                        self.assertEqual(win.batch_quality_combo.itemText(1), "Cao nhất (Gốc)")
+                        self.assertEqual(win.batch_quality_combo.itemData(1), "best")
+                        self.assertTrue(win.reset_quality_check.isChecked())
+
+                        win.reset_quality_check.setChecked(False)
+                        qapp.processEvents()
+                        self.assertFalse(win.settings.reset_quality_on_startup)
+                    finally:
+                        win.close()
+
+            saved_off = Settings(last_quality="2160", reset_quality_on_startup=False)
+            store.save_settings(saved_off)
+            with patch("ytd_app.ui.Storage", return_value=store):
+                with patch(
+                    "ytd_app.ui.main_window.MainWindow.check_environment",
+                    return_value={"ffmpeg": "ok", "ffprobe": "ok", "deno": "ok", "ejs": True, "yt_dlp_version": "2026.10"},
+                ):
+                    win2 = MainWindow()
+                    try:
+                        self.assertEqual(win2.quality_combo.currentData(), "2160")
+                        self.assertFalse(win2.reset_quality_check.isChecked())
+                    finally:
+                        win2.close()
+
 
 if __name__ == "__main__":
     unittest.main()

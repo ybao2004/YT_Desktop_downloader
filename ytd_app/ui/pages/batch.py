@@ -507,10 +507,10 @@ def build_batch_page(win: MainWindow) -> QWidget:
     win.batch_quality_combo.setMinimumWidth(128)
     win.batch_quality_combo.setToolTip("Độ phân giải video mục tiêu")
     for label, value in [
-        ("Tốt nhất (Auto)", "best"),
+        ("Tối ưu (1080p)", "1080"),
+        ("Cao nhất (Gốc)", "best"),
         ("4K (2160p)", "2160"),
         ("2K (1440p)", "1440"),
-        ("Full HD (1080p)", "1080"),
         ("HD (720p)", "720"),
         ("SD (480p)", "480"),
         ("360p", "360"),

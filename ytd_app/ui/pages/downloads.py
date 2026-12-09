@@ -172,10 +172,10 @@ def build_downloads_page(win: MainWindow) -> QWidget:
     win.quality_combo.setSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
     win.quality_combo.setToolTip("Độ phân giải video mục tiêu")
     for label, value in [
-        ("Tốt nhất (Auto)", "best"),
+        ("Tối ưu (1080p)", "1080"),
+        ("Cao nhất (Gốc)", "best"),
         ("4K (2160p)", "2160"),
         ("2K (1440p)", "1440"),
-        ("Full HD (1080p)", "1080"),
         ("HD (720p)", "720"),
         ("SD (480p)", "480"),
         ("360p", "360"),
@@ -354,7 +354,12 @@ def build_downloads_page(win: MainWindow) -> QWidget:
     layout.addWidget(command_card)
 
     win.mode_changed()
-    q_idx = win.quality_combo.findData(win.settings.last_quality)
+    initial_quality = (
+        "1080"
+        if getattr(win.settings, "reset_quality_on_startup", True)
+        else win.settings.last_quality
+    )
+    q_idx = win.quality_combo.findData(initial_quality)
     win.quality_combo.setCurrentIndex(q_idx if q_idx >= 0 else 0)
 
     # 2. COLLAPSIBLE PREVIEW CARD

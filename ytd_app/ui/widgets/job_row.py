@@ -468,7 +468,7 @@ class JobRow(QFrame):
             elif job.format_id:
                 res_disp = f"ID {job.format_id}"
             elif job.quality == "best":
-                res_disp = "Tốt nhất"
+                res_disp = "Cao nhất (Gốc)"
             else:
                 res_disp = f"{job.quality}p"
             fps_disp = job.detected_fps or "Auto FPS"

@@ -17,7 +17,7 @@ class Job:
     title: str = "Đang chờ phân tích"
     mode: str = "video"               # video | audio
     container: str = "mp4"             # video: mp4, mkv, webm / audio: mp3,m4a,flac,original
-    quality: str = "best"              # video: best/2160/1440/1080/...  / audio: best
+    quality: str = "1080"             # video: 1080/best/2160/1440/...  / audio: best
     video_codec: str = "h264"          # h264 (default) | h265 | av1 | vp9 | auto
     audio_bitrate: str = "192"         # 320 | 192 | 128
     directory: str = ""
@@ -75,7 +75,8 @@ class Settings:
     default_video_codec: str = "h264"  # h264 | h265 | av1 | vp9 | auto
     default_audio_bitrate: str = "192"
     hw_accel: str = "auto"             # auto | nvenc | qsv | amf | cpu
-    last_quality: str = "best"
+    last_quality: str = "1080"
+    reset_quality_on_startup: bool = True
     last_geometry: str = ""
     last_playlist: bool = False
     keep_history: bool = True

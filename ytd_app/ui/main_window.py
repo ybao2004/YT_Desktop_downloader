@@ -570,6 +570,10 @@ class MainWindow(QMainWindow):
         self.settings.append_id_suffix = bool(checked)
         self.schedule_save()
 
+    def on_reset_quality_toggled(self, checked: bool) -> None:
+        self.settings.reset_quality_on_startup = bool(checked)
+        self.schedule_save()
+
     def on_codec_changed(self) -> None:
         self.settings.default_video_codec = self.codec_combo.currentData() or "h264"
         self.sync_batch_format_controls()
@@ -1625,7 +1629,7 @@ class MainWindow(QMainWindow):
     def _apply_current_toolbar_config_to_job(self, job: Job) -> None:
         mode = str(self.mode_combo.currentData() or "video")
         ext = str(self.ext_combo.currentData() or ("mp4" if mode == "video" else "mp3"))
-        quality = str(self.quality_combo.currentData() or "best")
+        quality = str(self.quality_combo.currentData() or "1080")
         v_codec = str(self.codec_combo.currentData() or "h264")
         a_bitrate = str(self.audio_bitrate_combo.currentData() or "192")
         is_muted = mode == "video" and hasattr(self, "mute_btn") and self.mute_btn.isChecked()
@@ -2842,7 +2846,7 @@ class MainWindow(QMainWindow):
 
     def save_all(self) -> None:
         self.settings.download_dir = self.folder_edit.text().strip() or self.settings.download_dir
-        self.settings.last_quality = self.quality_combo.currentData() or "best"
+        self.settings.last_quality = self.quality_combo.currentData() or "1080"
         self.settings.default_video_codec = self.codec_combo.currentData() or "h264"
         self.settings.default_audio_bitrate = self.audio_bitrate_combo.currentData() or "192"
         if hasattr(self, "browser_cookie_combo"):

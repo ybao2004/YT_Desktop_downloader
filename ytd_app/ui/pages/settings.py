@@ -177,6 +177,17 @@ def build_settings_page(win: MainWindow) -> QWidget:
         )
     )
 
+    win.reset_quality_check = QCheckBox("Luôn trở về Tối ưu (1080p) khi mở ứng dụng")
+    win.reset_quality_check.setChecked(getattr(win.settings, "reset_quality_on_startup", True))
+    win.reset_quality_check.toggled.connect(win.on_reset_quality_toggled)
+    dl_card.body_layout.addWidget(
+        SettingRow(
+            "Độ phân giải mặc định khi khởi động",
+            "Mặc định bật: mỗi lần mở lại ứng dụng sẽ tự đặt về Tối ưu (1080p). Tắt để nhớ mức độ phân giải đã chọn lần trước",
+            win.reset_quality_check,
+        )
+    )
+
     win.concurrent_spin = QSpinBox()
     win.concurrent_spin.setRange(1, 5)
     win.concurrent_spin.setValue(win.settings.max_concurrent)
